@@ -1,0 +1,71 @@
+import java.util.Scanner;
+
+// Parent Class
+class Employee {
+    protected String name, id;
+    protected double basicPay;
+
+    // Constructor
+    Employee(String name, String id, double basicPay) {
+        this.name = name;
+        this.id = id;
+        this.basicPay = basicPay;
+    }
+}
+
+// Child Class
+class Payroll extends Employee {
+
+    Payroll(String name, String id, double basicPay) {
+        super(name, id, basicPay);
+    }
+
+    // Salary Calculation Method
+    double calculateSalary() {
+        double hra = 0.20 * basicPay; // 20% HRA
+        double da = 0.10 * basicPay;  // 10% DA
+        double pf = 0.05 * basicPay;  // 5% PF Deduction
+
+        return basicPay + hra + da - pf;
+    }
+
+    void displaySlip() {
+        double hra = 0.20 * basicPay;
+        double da = 0.10 * basicPay;
+        double pf = 0.05 * basicPay;
+        double netSalary = calculateSalary();
+
+        System.out.println("\n========== Salary Slip ==========");
+        System.out.println("Employee Name   : " + name);
+        System.out.println("Employee ID     : " + id);
+        System.out.println("---------------------------------");
+        System.out.println("Basic Pay       : " + basicPay);
+        System.out.println("HRA (20%)       : " + hra);
+        System.out.println("DA (10%)        : " + da);
+        System.out.println("PF Deduction    : " + pf);
+        System.out.println("---------------------------------");
+        System.out.println("Net Salary      : " + netSalary);
+        System.out.println("=================================");
+    }
+}
+
+// Main Class
+public class PayrollSystem {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Employee Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Employee ID: ");
+        String id = sc.nextLine();
+
+        System.out.print("Enter Basic Pay: ");
+        double basic = sc.nextDouble();
+
+        Payroll emp = new Payroll(name, id, basic);
+        emp.displaySlip();
+
+        sc.close();
+    }
+}
